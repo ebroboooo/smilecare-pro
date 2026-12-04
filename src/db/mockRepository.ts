@@ -3,6 +3,7 @@ import type {
   Lead, Notification, WaitlistRecord, SystemSettings, AuditLog 
 } from '../types';
 import { DEFAULT_CURRENCY, demoPrice } from '../config/currency';
+import { demoTodayKey, demoWorkDayKey } from '../config/demoDate';
 import { CLINIC_ID, DEFAULT_PUBLIC_BOOKING_SLUG } from '../types';
 import type { 
   ICustomerRepository,
@@ -80,7 +81,7 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
     { id: "emp-3", orgId, branchIds: ["br-main", "br-sub"], name: "د. نور الحسن", role: "طبيبة أسنان أطفال", email: "nour@smilecare.example", phone: "+966 50 555 0203", status: "Active", schedule: defaultWeeklySchedule() }
   ];
 
-  const dayStr = (offset: number) => new Date(Date.now() + offset * 86400000).toISOString().split('T')[0];
+  const dayStr = (offset: number) => demoWorkDayKey(offset);
   const todayStr = dayStr(0);
   const svcById = (id: string) => services.find(x => x.id === id)!;
   let resSeq = 0;
@@ -162,6 +163,7 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
     timezone: 'Asia/Riyadh',
     activePreset: 'Dental',
     seedVersion: DEMO_SEED_VERSION,
+    seedDay: demoTodayKey(),
     bookingRules: {
       minNoticeMinutes: 60,
       maxDaysAhead: 90,
@@ -281,6 +283,7 @@ class LocalMockDatabase {
   private isUsableDemoCatalog(data: any): boolean {
     return Boolean(
       data?.settings?.seedVersion === DEMO_SEED_VERSION &&
+      data?.settings?.seedDay === demoTodayKey() &&
       data?.settings?.currency &&
       data?.settings?.businessName &&
       Array.isArray(data.services) &&

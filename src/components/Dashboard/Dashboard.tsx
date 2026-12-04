@@ -1,3 +1,4 @@
+import { demoTodayKey } from '../../config/demoDate';
 import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -9,6 +10,15 @@ import {
   Calendar as CalIcon, TrendingUp, DollarSign, Users, Clock,
   PlusCircle, Activity, ArrowRight, Briefcase, Stethoscope
 } from 'lucide-react';
+
+const CURRENCY_SYMBOLS: Record<string, string> = { SAR: 'ر.س', EGP: 'ج.م' };
+const CurrencyIcon = ({ className }: { className?: string }) => {
+  const { settings } = useApp();
+  const code = settings?.currency || DEFAULT_CURRENCY;
+  const sym = CURRENCY_SYMBOLS[code];
+  if (!sym) return <DollarSign className={className} />;
+  return <span className={`${className ?? ''} inline-flex items-center justify-center text-[11px] font-extrabold leading-none`} style={{ width: 'auto' }}>{sym}</span>;
+};
 
 export const Dashboard: React.FC = () => {
   const { reservations, customers, services, employees, settings, selectedBranchId, auditLogs } = useApp();
@@ -23,7 +33,7 @@ export const Dashboard: React.FC = () => {
     const filteredRes = reservations.filter(r =>
       selectedBranchId === 'all' || r.branchId === selectedBranchId
     );
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = demoTodayKey();
     const todaysRes = filteredRes.filter(r => r.date === todayStr).sort((a, b) => a.time.localeCompare(b.time));
     const revenue = filteredRes
       .filter(r => r.status === 'Completed' || r.paymentStatus === 'Paid')
@@ -64,7 +74,7 @@ export const Dashboard: React.FC = () => {
 
   const kpis = [
     { label: t.todaysReservations, value: todayBookings, icon: CalIcon, color: 'bg-brand-50 text-brand-600' },
-    { label: t.revenue, value: formatMoney(totalRevenue, settings?.currency || DEFAULT_CURRENCY, lang), icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
+    { label: t.revenue, value: formatMoney(totalRevenue, settings?.currency || DEFAULT_CURRENCY, lang), icon: CurrencyIcon, color: 'bg-emerald-50 text-emerald-600' },
     { label: t.retentionRate, value: `${customerRetentionRate}%`, icon: Users, color: 'bg-blue-50 text-blue-600' },
     { label: t.cancellationRate, value: `${cancellationRate}%`, icon: TrendingUp, color: 'bg-amber-50 text-amber-600' },
   ];

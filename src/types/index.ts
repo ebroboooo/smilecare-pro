@@ -196,6 +196,7 @@ export interface SystemSettings {
   activePreset?: 'Dental';
   /** Bumped when demo seed catalog changes so stale browser storage is replaced. */
   seedVersion?: number;
+  seedDay?: string;
   bookingRules: BookingRules;
   features: {
     waitlistEnabled: boolean;

@@ -1,3 +1,5 @@
+import { demoTodayDate } from '../../config/demoDate';
+import { localeTag } from '../../utils/locale';
 import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -18,7 +20,7 @@ import {
 } from 'lucide-react';
 
 const WEEKDAY_KEYS = ['daySun', 'dayMon', 'dayTue', 'dayWed', 'dayThu', 'dayFri', 'daySat'] as const;
-const MONTH_HEADER_KEYS = ['dayMon', 'dayTue', 'dayWed', 'dayThu', 'dayFri', 'daySat', 'daySun'] as const;
+const MONTH_HEADER_KEYS = ['daySun', 'dayMon', 'dayTue', 'dayWed', 'dayThu', 'dayFri', 'daySat'] as const;
 const BOOKING_STATUSES = ['Pending', 'Confirmed', 'Completed', 'Cancelled', 'NoShow'] as const;
 
 function localDateKey(date: Date): string {
@@ -46,7 +48,7 @@ export const SmartCalendar: React.FC = () => {
 
   // Calendar State
   const [currentView, setCurrentView] = useState<'Day' | 'Week' | 'Month'>('Week');
-  const [currentDate, setCurrentDate] = useState<Date>(new Date());
+  const [currentDate, setCurrentDate] = useState<Date>(demoTodayDate());
   const [selectedRes, setSelectedRes] = useState<Reservation | null>(null);
   
   // Form State for Reservation Modal
@@ -310,7 +312,7 @@ export const SmartCalendar: React.FC = () => {
   const getWeekDates = (date: Date) => {
     const startOfWeek = new Date(date);
     const day = startOfWeek.getDay();
-    const diff = startOfWeek.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is sunday
+    const diff = startOfWeek.getDate() - day; // week starts on Sunday
     startOfWeek.setDate(diff);
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(startOfWeek);
@@ -356,7 +358,7 @@ export const SmartCalendar: React.FC = () => {
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
     const first = new Date(year, month, 1);
-    const pad = (first.getDay() + 6) % 7;
+    const pad = first.getDay();
     const count = new Date(year, month + 1, 0).getDate();
     const cells: Array<Date | null> = Array.from({ length: pad }, () => null);
     for (let day = 1; day <= count; day += 1) cells.push(new Date(year, month, day));
@@ -377,8 +379,8 @@ export const SmartCalendar: React.FC = () => {
           </button>
           <span className="text-sm font-bold text-slate-900 uppercase tracking-wider min-w-[120px] text-center">
             {currentView === 'Week' 
-              ? `${weekDates[0].toLocaleDateString([], {month:'short', day:'numeric'})} - ${weekDates[6].toLocaleDateString([], {month:'short', day:'numeric', year:'numeric'})}`
-              : currentDate.toLocaleDateString([], {month: 'long', year: 'numeric'})
+              ? `${weekDates[0].toLocaleDateString(localeTag(lang), {month:'short', day:'numeric'})} - ${weekDates[6].toLocaleDateString(localeTag(lang), {month:'short', day:'numeric', year:'numeric'})}`
+              : currentDate.toLocaleDateString(localeTag(lang), {month: 'long', year: 'numeric'})
             }
           </span>
           <button 
@@ -432,7 +434,7 @@ export const SmartCalendar: React.FC = () => {
           {/* Days Names Bar */}
           <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-100 py-3 text-center">
             {weekDates.map((date, idx) => {
-              const isToday = date.toDateString() === new Date().toDateString();
+              const isToday = date.toDateString() === demoTodayDate().toDateString();
               return (
                 <div key={idx} className="space-y-1 border-r border-slate-100 last:border-0">
                   <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
@@ -481,7 +483,7 @@ export const SmartCalendar: React.FC = () => {
       {currentView === 'Day' && (
         <div className="panel rounded-2xl border-slate-200 overflow-hidden shadow-2xl">
           <div className="border-b border-slate-200 bg-slate-100 px-4 py-3">
-            <p className="text-sm font-bold text-slate-800">{currentDate.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+            <p className="text-sm font-bold text-slate-800">{currentDate.toLocaleDateString(localeTag(lang), { weekday: 'long', month: 'long', day: 'numeric' })}</p>
           </div>
           <div className="h-[480px] overflow-y-auto divide-y divide-slate-100">
             {hours.map((timeHour) => {
