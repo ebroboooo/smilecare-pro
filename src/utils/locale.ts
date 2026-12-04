@@ -92,3 +92,11 @@ export function statusText(t: Copy, status: string): string {
   const key = STATUS[status];
   return key ? t[key] : status;
 }
+
+/** Service names may be stored bilingual as "عربي | English". Show only the active language. */
+export function localName(name: string | undefined, lang: Language): string {
+  if (!name) return '';
+  const parts = name.split('|').map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 2) return name;
+  return lang === 'ar' ? parts[0] : parts[parts.length - 1];
+}

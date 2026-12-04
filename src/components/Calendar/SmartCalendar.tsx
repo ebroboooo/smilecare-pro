@@ -7,7 +7,7 @@ import { CLINIC_ID, type Reservation, type ReservationStatus, type PaymentStatus
 import { EnterpriseNotificationHub } from '../../utils/adapters';
 import { DEMO_MODE } from '../../db';
 import { ClinicClosures } from './ClinicClosures';
-import { statusText, formatMoney } from '../../utils/locale';
+import { statusText, formatMoney , localName } from '../../utils/locale';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -222,7 +222,7 @@ export const SmartCalendar: React.FC = () => {
         const emp = employees.find(e => e.id === formData.employeeId);
         
         const customerName = cust?.fullName || t.fallbackClient;
-        const serviceName = srv?.name || t.fallbackService;
+        const serviceName = localName(srv?.name, lang) || t.fallbackService;
         await EnterpriseNotificationHub.dispatchBookingAlert(
           org,
           newRes,
@@ -343,7 +343,7 @@ export const SmartCalendar: React.FC = () => {
           <span className="opacity-80">({res.duration} {t.minutesShort})</span>
         </div>
         <p className="font-extrabold text-slate-900 truncate mt-1">{cust?.fullName || t.walkInClient}</p>
-        <p className="opacity-90 truncate mt-0.5">{srv?.name}</p>
+        <p className="opacity-90 truncate mt-0.5">{localName(srv?.name, lang)}</p>
         <div className="flex items-center gap-1 mt-1 opacity-70">
           <span className="h-1 w-1 rounded-full bg-current"></span>
           <span className="truncate">{emp?.name}</span>
@@ -584,7 +584,7 @@ export const SmartCalendar: React.FC = () => {
                     className="w-full input-field text-xs"
                   >
                     {services.map(s => (
-                      <option key={s.id} value={s.id}>{s.name} ({formatMoney(s.price, settings?.currency || DEFAULT_CURRENCY, lang)})</option>
+                      <option key={s.id} value={s.id}>{localName(s.name, lang)} ({formatMoney(s.price, settings?.currency || DEFAULT_CURRENCY, lang)})</option>
                     ))}
                   </select>
                 </div>

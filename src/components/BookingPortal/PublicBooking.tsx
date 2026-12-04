@@ -5,7 +5,7 @@ import { api, ApiError, toQuery } from '../../db/api';
 import { BusinessNotFound } from './BusinessNotFound';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
 import { translations, type Language } from '../../utils/translations';
-import { formatMoney } from '../../utils/locale';
+import { formatMoney , localName } from '../../utils/locale';
 import { applyDocumentLanguage, readPublicLanguage, writePublicLanguage } from '../../utils/publicLanguage';
 import { openBookingWhatsApp } from '../../utils/whatsappConfirm';
 import { LanguageSwitch } from '../ui/LanguageSwitch';
@@ -190,7 +190,7 @@ export const PublicBooking: React.FC<{ slug: string }> = ({ slug }) => {
         openBookingWhatsApp(phone, {
           businessName: clinic.businessName,
           patientName: fullName,
-          serviceName: service?.name || 'Appointment',
+          serviceName: localName(service?.name, lang) || 'Appointment',
           doctorName: doctor?.name || 'Doctor',
           branchName: branch?.name,
           date,
@@ -303,7 +303,7 @@ export const PublicBooking: React.FC<{ slug: string }> = ({ slug }) => {
             {step === 2 && (
               <form onSubmit={submit} className="space-y-4">
                 <h2 className="text-lg font-semibold text-slate-900">{copy.yourDetails}</h2>
-                <p className="text-sm text-slate-600">{service?.name} · {doctor?.name} · {date} {time}{service ? ` · ${formatMoney(service.price, clinic.currency, lang)}` : ''}</p>
+                <p className="text-sm text-slate-600">{localName(service?.name, lang)} · {doctor?.name} · {date} {time}{service ? ` · ${formatMoney(service.price, clinic.currency, lang)}` : ''}</p>
                 <p className="text-sm text-slate-600">{copy.landingPay}</p>
                 <input className="absolute opacity-0 h-0 w-0" tabIndex={-1} autoComplete="off" value={companyWebsite} onChange={(event) => setCompanyWebsite(event.target.value)} aria-hidden="true" />
                 <label className="block text-xs font-semibold text-slate-500">{copy.landingFullName}</label>
@@ -344,7 +344,7 @@ export const PublicBooking: React.FC<{ slug: string }> = ({ slug }) => {
                 onClick={() => openBookingWhatsApp(phone, {
                   businessName: clinic.businessName,
                   patientName: fullName,
-                  serviceName: service?.name || 'Appointment',
+                  serviceName: localName(service?.name, lang) || 'Appointment',
                   doctorName: doctor?.name || 'Doctor',
                   branchName: branch?.name,
                   date,

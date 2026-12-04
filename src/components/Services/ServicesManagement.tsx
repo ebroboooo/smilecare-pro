@@ -1,4 +1,4 @@
-import { formatMoney } from '../../utils/locale';
+import { formatMoney , localName } from '../../utils/locale';
 import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -127,7 +127,7 @@ export const ServicesManagement: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="font-bold text-slate-900 text-base">{srv.name}</h4>
+                <h4 className="font-bold text-slate-900 text-base">{localName(srv.name, lang)}</h4>
                 <p className="text-xs text-slate-400 font-semibold line-clamp-2 mt-1 leading-relaxed">
                   {srv.description}
                 </p>

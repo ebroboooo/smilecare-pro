@@ -1,4 +1,4 @@
-import { formatMoney } from '../../utils/locale';
+import { formatMoney, localName } from "../../utils/locale";
 import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
@@ -206,7 +206,7 @@ export const Reports: React.FC = () => {
               rankedServices.map((srv, idx) => (
                 <div key={idx} className="space-y-1.5">
                   <div className="flex justify-between text-xs font-semibold">
-                    <span className="text-slate-900">{srv.name} ({srv.count} {t.salesCount})</span>
+                    <span className="text-slate-900">{localName(srv.name, lang)} ({srv.count} {t.salesCount})</span>
                     <span className="text-brand-700 font-bold">{formatMoney(srv.revenue, currency, lang)}</span>
                   </div>
                   {/* Progress visual bar */}

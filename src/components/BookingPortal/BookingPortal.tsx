@@ -1,4 +1,4 @@
-import { formatMoney, formatDate, formatTime } from '../../utils/locale';
+import { formatMoney, formatDate, formatTime , localName } from '../../utils/locale';
 import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
@@ -165,14 +165,14 @@ const DemoBookingPortal: React.FC = () => {
     await db.notifications.create(org, {
       branchId: selBranch,
       title: t.bookingConfirmedTitle,
-      message: `${clientName} — ${activeService?.name || t.fallbackService} — ${selDate} ${t.at} ${selTime}`,
+      message: `${clientName} — ${localName(activeService?.name, lang) || t.fallbackService} — ${selDate} ${t.at} ${selTime}`,
       read: false, type: 'BookingCreated'
     });
 
     openBookingWhatsApp(clientPhone, {
       businessName: settings?.businessName || 'SmileCare Dental Clinic',
       patientName: clientName,
-      serviceName: activeService?.name || 'Appointment',
+      serviceName: localName(activeService?.name, lang) || 'Appointment',
       doctorName: activeEmployee?.name || 'Doctor',
       branchName: activeBranch?.name,
       date: selDate,
@@ -231,7 +231,7 @@ const DemoBookingPortal: React.FC = () => {
                     <Briefcase className="h-3.5 w-3.5" /> {t.service}
                   </label>
                   <select value={selService} onChange={(e) => setSelService(e.target.value)} className="input-field">
-                    {availableServices.map(s => <option key={s.id} value={s.id}>{s.name} — {formatMoney(s.price, currency, lang)}</option>)}
+                    {availableServices.map(s => <option key={s.id} value={s.id}>{localName(s.name, lang)} — {formatMoney(s.price, currency, lang)}</option>)}
                   </select>
                   {errors.service && <p className="text-xs text-red-500 mt-1">{errors.service}</p>}
                 </div>
@@ -280,7 +280,7 @@ const DemoBookingPortal: React.FC = () => {
               {activeService && (
                 <div className="p-4 bg-brand-50 border border-brand-100 rounded-xl flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-900">{activeService.name}</h4>
+                    <h4 className="text-sm font-semibold text-slate-900">{localName(activeService.name, lang)}</h4>
                     <p className="text-xs text-slate-500">{activeService.duration} {t.minutesShort} · {activeEmployee?.name}</p>
                   </div>
                   <span className="text-lg font-bold text-brand-700">{formatMoney(activeService.price, currency, lang)}</span>
@@ -328,7 +328,7 @@ const DemoBookingPortal: React.FC = () => {
             <form onSubmit={handleCheckout} className="space-y-5">
               <h3 className="font-semibold text-slate-900">{t.bookingConfirmPay}</h3>
               <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-slate-500">{activeService?.name}</span><span className="font-semibold">{formatMoney(activeService?.price ?? 0, currency, lang)}</span></div>
+                <div className="flex justify-between"><span className="text-slate-500">{localName(activeService?.name, lang)}</span><span className="font-semibold">{formatMoney(activeService?.price ?? 0, currency, lang)}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">{t.doctor}</span><span>{activeEmployee?.name}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">{t.bookingDateAndTime}</span><span className="font-semibold text-brand-700">{formatDate(selDate, lang)} {t.at} {formatTime(selTime, lang)}</span></div>
                 <div className="flex justify-between border-t border-slate-200 pt-2 font-bold"><span>{t.bookingTotal}</span><span className="text-brand-700">{formatMoney(activeService?.price ?? 0, currency, lang)}</span></div>
@@ -368,7 +368,7 @@ const DemoBookingPortal: React.FC = () => {
                 onClick={() => openBookingWhatsApp(clientPhone, {
                   businessName: settings?.businessName || 'SmileCare Dental Clinic',
                   patientName: clientName,
-                  serviceName: activeService?.name || 'Appointment',
+                  serviceName: localName(activeService?.name, lang) || 'Appointment',
                   doctorName: activeEmployee?.name || 'Doctor',
                   branchName: activeBranch?.name,
                   date: selDate,

@@ -7,7 +7,7 @@ import { api, ApiError } from '../../db/api';
 import { DentalChart } from './DentalChart';
 import { CLINIC_ID } from '../../types';
 import { translations } from '../../utils/translations';
-import { formatMoney, statusText } from '../../utils/locale';
+import { formatMoney, statusText , localName } from '../../utils/locale';
 import { 
   Phone, 
   Mail, 
@@ -193,7 +193,7 @@ export const CustomerProfile: React.FC<Props> = ({ customerId }) => {
                   return (
                     <div key={res.id} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl">
                       <div className="space-y-1">
-                        <p className="text-xs font-bold text-slate-900">{srv?.name}</p>
+                        <p className="text-xs font-bold text-slate-900">{localName(srv?.name, lang)}</p>
                         <p className="text-[10px] text-slate-400">{res.date} {t.at} {res.time} · {emp?.name || t.unassigned}</p>
                       </div>
                       <span className="text-[10px] font-bold text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded-md uppercase tracking-wider">
@@ -234,7 +234,7 @@ export const CustomerProfile: React.FC<Props> = ({ customerId }) => {
                       return (
                         <tr key={res.id} className="hover:bg-white/10">
                           <td className="py-2.5 font-bold text-slate-400">{res.date}</td>
-                          <td className="py-2.5 text-slate-900">{srv?.name}</td>
+                          <td className="py-2.5 text-slate-900">{localName(srv?.name, lang)}</td>
                           <td className="py-2.5">{emp?.name}</td>
                           <td className="py-2.5">
                             <span className={`px-2 py-0.5 rounded text-[9px] uppercase tracking-wider font-bold ${

@@ -7,7 +7,7 @@ import { DEMO_MODE, db } from '../../db';
 import { getPresetSeeds, mockDbInstance } from '../../db/mockRepository';
 import { CLINIC_ID, DEFAULT_PUBLIC_BOOKING_SLUG } from '../../types';
 import { translations, type Language } from '../../utils/translations';
-import { formatMoney } from '../../utils/locale';
+import { formatMoney , localName } from '../../utils/locale';
 import { applyDocumentLanguage, readPublicLanguage, writePublicLanguage } from '../../utils/publicLanguage';
 import { LanguageSwitch } from '../ui/LanguageSwitch';
 
@@ -83,7 +83,7 @@ export const LandingPage: React.FC = () => {
         .filter((service) => service.status === 'Active')
         .map((service, index) => ({
           id: index + 1,
-          name: service.name,
+          name: localName(service.name, lang),
           description: service.description,
           duration: service.duration,
           price: service.price,

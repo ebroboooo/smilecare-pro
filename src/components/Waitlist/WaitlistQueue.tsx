@@ -1,3 +1,4 @@
+import { localName } from '../../utils/locale';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { db, DEMO_MODE } from '../../db';
@@ -9,6 +10,7 @@ import { translations } from '../../utils/translations';
 export const WaitlistQueue: React.FC = () => {
   const { waitlist, customers, services, employees, branches, refreshData, dispatchAuditLog, selectedBranchId, settings } = useApp();
   const t = translations[settings?.language === 'ar' ? 'ar' : 'en'];
+  const lang = settings?.language === 'ar' ? 'ar' : 'en';
 
   const slotLabel = (pref: WaitlistRecord['timeSlotPreference']) => {
     const base =
@@ -150,7 +152,7 @@ export const WaitlistQueue: React.FC = () => {
 
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm">{cust?.fullName || `${t.unknown} ${t.patient}`}</h4>
-                    <p className="text-xs text-slate-400 font-semibold mt-0.5">{srv?.name}</p>
+                    <p className="text-xs text-slate-400 font-semibold mt-0.5">{localName(srv?.name, lang)}</p>
                     <p className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
                       <span>{t.preferredDoctor}: {emp?.name || t.anyDoctor}</span>
                     </p>
@@ -218,7 +220,7 @@ export const WaitlistQueue: React.FC = () => {
                   className="w-full input-field text-xs"
                 >
                   {services.map(s => (
-                    <option key={s.id} value={s.id}>{s.name}</option>
+                    <option key={s.id} value={s.id}>{localName(s.name, lang)}</option>
                   ))}
                 </select>
               </div>
