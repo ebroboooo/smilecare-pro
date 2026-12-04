@@ -40,10 +40,16 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
   ];
 
   const customers: Customer[] = [
-    { id: "cust-1", orgId, fullName: "نورة العتيبي", phone: "+966 50 555 0111", email: "noura@example.com", notes: "فحص دوري كل 6 أشهر. تفضل مواعيد الصباح.", tags: ["VIP", "Regular"], status: "Active", totalSpending: 1450, createdAt: new Date(Date.now() - 30 * 86400000).toISOString() },
-    { id: "cust-2", orgId, fullName: "خالد الدوسري", phone: "+966 55 555 0122", email: "khalid@example.com", notes: "حساسية من اللاتكس.", tags: ["Sensitive"], status: "Active", totalSpending: 680, createdAt: new Date(Date.now() - 15 * 86400000).toISOString() },
-    { id: "cust-3", orgId, fullName: "فرح الأميري", phone: "+966 50 555 0133", email: "farah@example.com", notes: "علاج تقويم أسنان جارٍ. تفضل طبيبة.", tags: ["Orthodontics"], status: "Active", totalSpending: 3200, createdAt: new Date(Date.now() - 60 * 86400000).toISOString() },
-    { id: "cust-4", orgId, fullName: "فهد القحطاني", phone: "+966 56 555 0144", email: "fahad@example.com", notes: "مريض جديد، الزيارة الأولى قادمة.", tags: ["New Patient"], status: "Active", totalSpending: 0, createdAt: new Date().toISOString() }
+    { id: "cust-1", orgId, fullName: "نورة العتيبي", phone: "+966 50 555 0111", email: "patient1@example.com", notes: "فحص دوري كل 6 أشهر. تفضل مواعيد الصباح.", tags: ["VIP", "Regular"], status: "Active", totalSpending: 1450, createdAt: new Date(Date.now() - 60 * 86400000).toISOString() },
+    { id: "cust-2", orgId, fullName: "خالد الدوسري", phone: "+966 55 555 0122", email: "patient2@example.com", notes: "حساسية من اللاتكس.", tags: ["Sensitive"], status: "Active", totalSpending: 680, createdAt: new Date(Date.now() - 45 * 86400000).toISOString() },
+    { id: "cust-3", orgId, fullName: "فرح الأميري", phone: "+966 50 555 0133", email: "patient3@example.com", notes: "علاج تقويم أسنان جارٍ. تفضل طبيبة.", tags: ["Orthodontics"], status: "Active", totalSpending: 3200, createdAt: new Date(Date.now() - 90 * 86400000).toISOString() },
+    { id: "cust-4", orgId, fullName: "فهد القحطاني", phone: "+966 56 555 0144", email: "patient4@example.com", notes: "مريض جديد.", tags: ["New Patient"], status: "Active", totalSpending: 0, createdAt: new Date(Date.now() - 0 * 86400000).toISOString() },
+    { id: "cust-5", orgId, fullName: "ريما الشهري", phone: "+966 50 555 0155", email: "patient5@example.com", notes: "تنظيف كل ستة أشهر.", tags: ["Regular"], status: "Active", totalSpending: 900, createdAt: new Date(Date.now() - 30 * 86400000).toISOString() },
+    { id: "cust-6", orgId, fullName: "عبدالله الحربي", phone: "+966 54 555 0166", email: "patient6@example.com", notes: "خطة زراعة أسنان.", tags: ["Implants"], status: "Active", totalSpending: 2400, createdAt: new Date(Date.now() - 75 * 86400000).toISOString() },
+    { id: "cust-7", orgId, fullName: "سارة المطيري", phone: "+966 55 555 0177", email: "patient7@example.com", notes: "تبييض أسنان قبل المناسبة.", tags: ["VIP"], status: "Active", totalSpending: 1800, createdAt: new Date(Date.now() - 20 * 86400000).toISOString() },
+    { id: "cust-8", orgId, fullName: "محمد الزهراني", phone: "+966 50 555 0188", email: "patient8@example.com", notes: "متابعة حشوات.", tags: ["Regular"], status: "Active", totalSpending: 1100, createdAt: new Date(Date.now() - 40 * 86400000).toISOString() },
+    { id: "cust-9", orgId, fullName: "لينا السبيعي", phone: "+966 56 555 0199", email: "patient9@example.com", notes: "طفلة، تحتاج طبيبة أطفال.", tags: ["Kids"], status: "Active", totalSpending: 350, createdAt: new Date(Date.now() - 15 * 86400000).toISOString() },
+    { id: "cust-10", orgId, fullName: "يوسف الشمري", phone: "+966 55 555 0210", email: "patient10@example.com", notes: "مراجعة أولى.", tags: ["New Patient"], status: "Active", totalSpending: 0, createdAt: new Date(Date.now() - 1 * 86400000).toISOString() },
   ];
 
   let services: Service[] = [];
@@ -74,27 +80,46 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
     { id: "emp-3", orgId, branchIds: ["br-main", "br-sub"], name: "د. نور الحسن", role: "طبيبة أسنان أطفال", email: "nour@smilecare.example", phone: "+966 50 555 0203", status: "Active", schedule: defaultWeeklySchedule() }
   ];
 
-  const todayStr = new Date().toISOString().split('T')[0];
-
+  const dayStr = (offset: number) => new Date(Date.now() + offset * 86400000).toISOString().split('T')[0];
+  const todayStr = dayStr(0);
+  const svcById = (id: string) => services.find(x => x.id === id)!;
+  let resSeq = 0;
+  const mk = (day: number, time: string, branchId: string, customerId: string, serviceId: string, employeeId: string, status: Reservation['status'], paid: boolean, method: 'Card' | 'Cash' = 'Card'): Reservation => {
+    const sv = svcById(serviceId);
+    resSeq += 1;
+    return {
+      id: `res-${resSeq}`, orgId, branchId, customerId, serviceId, employeeId,
+      date: dayStr(day), time, duration: sv.duration, notes: "", status,
+      paymentStatus: paid ? "Paid" : "Unpaid",
+      paymentDetails: paid ? { method, amount: sv.price, paidAt: new Date().toISOString() } : { method, amount: sv.price },
+      createdAt: new Date().toISOString()
+    } as Reservation;
+  };
   const reservations: Reservation[] = [
-    { 
-      id: "res-1", orgId, branchId: "br-main", customerId: "cust-1", serviceId: "srv-1", employeeId: "emp-1", 
-      date: todayStr, time: "10:00", duration: services[0].duration, notes: "فحص دوري كل ستة أشهر.", status: "Confirmed", 
-      paymentStatus: "Paid", paymentDetails: { method: "Card", amount: services[0].price, paidAt: new Date().toISOString() }, 
-      createdAt: new Date().toISOString() 
-    },
-    { 
-      id: "res-2", orgId, branchId: "br-main", customerId: "cust-2", serviceId: "srv-3", employeeId: "emp-2", 
-      date: todayStr, time: "14:00", duration: services[2].duration, notes: "حساسية من اللاتكس.", status: "Pending", 
-      paymentStatus: "Unpaid", paymentDetails: { method: "Cash", amount: services[2].price }, 
-      createdAt: new Date().toISOString() 
-    },
-    { 
-      id: "res-3", orgId, branchId: "br-sub", customerId: "cust-3", serviceId: "srv-1", employeeId: "emp-1", 
-      date: todayStr, time: "11:30", duration: services[0].duration, notes: "متابعة تقويم بعد التنظيف.", status: "Confirmed", 
-      paymentStatus: "Unpaid", paymentDetails: { method: "Cash", amount: services[0].price }, 
-      createdAt: new Date().toISOString() 
-    }
+    mk(0, "09:00", "br-main", "cust-1", "srv-1", "emp-1", "Completed", true),
+    mk(0, "09:45", "br-main", "cust-3", "srv-7", "emp-2", "Completed", true, "Cash"),
+    mk(0, "10:30", "br-sub", "cust-5", "srv-2", "emp-3", "Completed", true),
+    mk(0, "11:30", "br-main", "cust-7", "srv-4", "emp-1", "Confirmed", false),
+    mk(0, "12:15", "br-sub", "cust-8", "srv-5", "emp-1", "Confirmed", false, "Cash"),
+    mk(0, "16:00", "br-main", "cust-6", "srv-3", "emp-2", "Confirmed", false),
+    mk(0, "17:00", "br-sub", "cust-9", "srv-1", "emp-3", "Pending", false),
+    mk(0, "18:00", "br-main", "cust-2", "srv-6", "emp-1", "Confirmed", false),
+    mk(1, "09:30", "br-main", "cust-4", "srv-1", "emp-1", "Confirmed", false),
+    mk(1, "11:00", "br-sub", "cust-10", "srv-7", "emp-1", "Pending", false),
+    mk(2, "17:30", "br-main", "cust-1", "srv-2", "emp-1", "Confirmed", false),
+    mk(-1, "10:00", "br-main", "cust-1", "srv-1", "emp-1", "Completed", true),
+    mk(-1, "12:00", "br-sub", "cust-8", "srv-2", "emp-3", "Completed", true),
+    mk(-1, "17:00", "br-main", "cust-7", "srv-4", "emp-1", "Completed", true),
+    mk(-2, "09:30", "br-main", "cust-3", "srv-7", "emp-2", "Completed", true, "Cash"),
+    mk(-2, "18:30", "br-sub", "cust-5", "srv-1", "emp-1", "Completed", true),
+    mk(-2, "19:00", "br-main", "cust-2", "srv-5", "emp-1", "Cancelled", false),
+    mk(-3, "10:30", "br-main", "cust-6", "srv-3", "emp-2", "Completed", true),
+    mk(-3, "16:30", "br-sub", "cust-9", "srv-1", "emp-3", "Completed", true),
+    mk(-4, "11:00", "br-main", "cust-8", "srv-2", "emp-1", "Completed", true, "Cash"),
+    mk(-4, "17:30", "br-main", "cust-3", "srv-7", "emp-2", "Completed", true),
+    mk(-5, "10:00", "br-sub", "cust-1", "srv-1", "emp-3", "Completed", true),
+    mk(-6, "18:00", "br-main", "cust-7", "srv-4", "emp-1", "Completed", true),
+    mk(-6, "20:00", "br-sub", "cust-10", "srv-1", "emp-1", "Cancelled", false),
   ];
 
   const leads: Lead[] = [
@@ -104,7 +129,9 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
   ];
 
   const waitlist: WaitlistRecord[] = [
-    { id: "wait-1", orgId, branchId: "br-main", customerId: "cust-4", serviceId: "srv-1", employeeId: "emp-1", date: todayStr, timeSlotPreference: "Morning", notes: "يحتاج تنظيفاً قبل السفر", status: "Waiting", createdAt: new Date().toISOString() }
+    { id: "wait-1", orgId, branchId: "br-main", customerId: "cust-4", serviceId: "srv-1", employeeId: "emp-1", date: todayStr, timeSlotPreference: "Morning", notes: "يحتاج تنظيفاً قبل السفر", status: "Waiting", createdAt: new Date().toISOString() },
+    { id: "wait-2", orgId, branchId: "br-sub", customerId: "cust-10", serviceId: "srv-2", employeeId: "emp-3", date: dayStr(1), timeSlotPreference: "Evening", notes: "يفضل موعداً مسائياً", status: "Waiting", createdAt: new Date().toISOString() },
+    { id: "wait-3", orgId, branchId: "br-main", customerId: "cust-9", serviceId: "srv-7", employeeId: "emp-2", date: dayStr(2), timeSlotPreference: "Afternoon", notes: "", status: "Waiting", createdAt: new Date().toISOString() }
   ];
 
   const notifications: Notification[] = [
@@ -112,8 +139,14 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
     { id: "not-2", orgId, branchId: "br-sub", title: "تأكيد موعد", message: "أكدت نورة العتيبي موعد تنظيف الأسنان.", read: true, type: "BookingCreated", createdAt: new Date(Date.now() - 4 * 3600000).toISOString() }
   ];
 
+  const ago = (m: number) => new Date(Date.now() - m * 60000).toISOString();
   const auditLogs: AuditLog[] = [
-    { id: "log-1", orgId, userId: "usr-admin", userName: "Admin", timestamp: new Date().toISOString(), action: "Demo Data Loaded", details: "SmileCare dental clinic demo dataset initialized" }
+    { id: "log-1", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(8), action: "Reservation", details: "تم تأكيد موعد نورة العتيبي مع د. سارة النبيل" },
+    { id: "log-2", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(35), action: "Payment", details: "تم استلام دفعة 300 ر.س. من فرح الأميري" },
+    { id: "log-3", orgId, userId: "usr-admin", userName: "د. نور الحسن", timestamp: ago(70), action: "Visit", details: "اكتملت زيارة ريما الشهري (حشو الأسنان)" },
+    { id: "log-4", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(140), action: "Waitlist", details: "أُضيف فهد القحطاني إلى قائمة الانتظار" },
+    { id: "log-5", orgId, userId: "usr-admin", userName: "النظام", timestamp: ago(220), action: "Booking", details: "حجز جديد من صفحة الحجز العامة: يوسف الشمري" },
+    { id: "log-6", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(400), action: "Reservation", details: "تم إلغاء موعد خالد الدوسري بطلب من المريض" }
   ];
 
   const settings: SystemSettings = {
@@ -208,7 +241,7 @@ export const getEmptySeeds = (orgId: string = DEFAULT_ORG_ID) => {
 };
 
 // Mock Engine State Provider
-const DEMO_SEED_VERSION = 3;
+const DEMO_SEED_VERSION = 4;
 const DB_STORAGE_KEY = "smilecare_db_store_v2";
 const LEGACY_DB_STORAGE_KEY = "smilecare_db_store";
 const VERY_LEGACY_DB_STORAGE_KEY = "reserveflow_db_store";

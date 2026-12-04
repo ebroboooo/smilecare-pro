@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../utils/translations';
-import { formatMoney, formatTime as formatClock, formatDateTime, statusText } from '../../utils/locale';
+import { formatMoney, formatTime as formatClock, formatDateTime, statusText, localName } from '../../utils/locale';
 import { DEFAULT_PUBLIC_BOOKING_SLUG } from '../../types';
 import {
   Calendar as CalIcon, TrendingUp, DollarSign, Users, Clock,
@@ -36,7 +36,7 @@ export const Dashboard: React.FC = () => {
     const returningCustomers = Object.values(completedResCustMap).filter(count => count > 1).length;
     const retRate = customers.length > 0 ? Math.round((returningCustomers / customers.length) * 100) : 0;
     const upcoming = filteredRes
-      .filter(r => r.date >= todayStr && r.status !== 'Cancelled')
+      .filter(r => r.date > todayStr && r.status !== 'Cancelled')
       .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time))
       .slice(0, 5);
     const activity = auditLogs.slice(0, 8);
@@ -49,7 +49,7 @@ export const Dashboard: React.FC = () => {
   }, [reservations, customers, selectedBranchId, auditLogs]);
 
   const getPatientName = (id: string) => customers.find(c => c.id === id)?.fullName || t.unknown;
-  const getServiceName = (id: string) => services.find(s => s.id === id)?.name || t.unknown;
+  const getServiceName = (id: string) => localName(services.find(s => s.id === id)?.name, lang) || t.unknown;
   const getDoctorName = (id: string) => employees.find(e => e.id === id)?.name || t.unassigned;
 
   const formatTime = (time: string) => formatClock(time, lang);
