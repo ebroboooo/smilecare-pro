@@ -3,7 +3,7 @@ import type {
   Lead, Notification, WaitlistRecord, SystemSettings, AuditLog 
 } from '../types';
 import { DEFAULT_CURRENCY, demoPrice } from '../config/currency';
-import { demoTodayKey, demoWorkDayKey } from '../config/demoDate';
+import { demoTodayKey, demoTodayDate, demoWorkDayKey } from '../config/demoDate';
 import { CLINIC_ID, DEFAULT_PUBLIC_BOOKING_SLUG } from '../types';
 import type { 
   ICustomerRepository,
@@ -140,14 +140,21 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
     { id: "not-2", orgId, branchId: "br-sub", title: "تأكيد موعد", message: "أكدت نورة العتيبي موعد تنظيف الأسنان.", read: true, type: "BookingCreated", createdAt: new Date(Date.now() - 4 * 3600000).toISOString() }
   ];
 
-  const ago = (m: number) => new Date(Date.now() - m * 60000).toISOString();
+  const logBase = (() => {
+    const d = demoTodayDate();
+    // When demo "today" is a shifted working day, anchor the feed to early afternoon of that day.
+    if (demoTodayKey() !== new Date().toISOString().split('T')[0]) d.setHours(14, 0, 0, 0);
+    else return new Date();
+    return d;
+  })();
+  const ago = (m: number) => new Date(logBase.getTime() - m * 60000).toISOString();
   const auditLogs: AuditLog[] = [
     { id: "log-1", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(8), action: "Reservation", details: "تم تأكيد موعد نورة العتيبي مع د. سارة النبيل" },
     { id: "log-2", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(35), action: "Payment", details: "تم استلام دفعة 300 ر.س. من فرح الأميري" },
     { id: "log-3", orgId, userId: "usr-admin", userName: "د. نور الحسن", timestamp: ago(70), action: "Visit", details: "اكتملت زيارة ريما الشهري (حشو الأسنان)" },
     { id: "log-4", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(140), action: "Waitlist", details: "أُضيف فهد القحطاني إلى قائمة الانتظار" },
     { id: "log-5", orgId, userId: "usr-admin", userName: "النظام", timestamp: ago(220), action: "Booking", details: "حجز جديد من صفحة الحجز العامة: يوسف الشمري" },
-    { id: "log-6", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(400), action: "Reservation", details: "تم إلغاء موعد خالد الدوسري بطلب من المريض" }
+    { id: "log-6", orgId, userId: "usr-admin", userName: "الاستقبال", timestamp: ago(330), action: "Reservation", details: "تم إلغاء موعد خالد الدوسري بطلب من المريض" }
   ];
 
   const settings: SystemSettings = {
