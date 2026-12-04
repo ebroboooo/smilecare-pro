@@ -28,7 +28,7 @@ const DEMO_USER: User = {
   orgId: CLINIC_ID,
   email: 'owner@smilecare.demo',
   role: 'owner',
-  name: 'Demo Owner',
+  name: 'مدير العيادة',
   branchId: null,
   isActive: true,
 };
