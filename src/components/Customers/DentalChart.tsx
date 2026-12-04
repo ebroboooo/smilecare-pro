@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useCallback, useEffect, useState } from 'react';
 import { api, ApiError } from '../../db/api';
 import { useApp } from '../../context/AppContext';
@@ -31,7 +32,7 @@ export const DentalChart: React.FC<{ patientId: string }> = ({ patientId }) => {
   const { settings } = useApp();
   const lang = settings?.language || 'en';
   const t = translations[lang];
-  const currency = settings?.currency || 'EGP';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
   const [teeth, setTeeth] = useState<Record<string, ToothRow>>({});
   const [selected, setSelected] = useState('11');
   const [visits, setVisits] = useState<VisitRow[]>([]);

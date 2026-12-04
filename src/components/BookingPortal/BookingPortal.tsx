@@ -1,3 +1,5 @@
+import { formatMoney, formatDate, formatTime } from '../../utils/locale';
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
@@ -68,7 +70,7 @@ const DemoBookingPortal: React.FC = () => {
   const activeService = services.find(s => s.id === selService);
   const activeEmployee = employees.find(e => e.id === selEmployee);
   const activeBranch = branches.find(b => b.id === selBranch);
-  const currency = settings?.currency || 'EGP';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
   const todayStr = new Date().toISOString().split('T')[0];
 
   const availableDoctors = useMemo(() =>
@@ -229,7 +231,7 @@ const DemoBookingPortal: React.FC = () => {
                     <Briefcase className="h-3.5 w-3.5" /> {t.service}
                   </label>
                   <select value={selService} onChange={(e) => setSelService(e.target.value)} className="input-field">
-                    {availableServices.map(s => <option key={s.id} value={s.id}>{s.name} — {s.price} {currency}</option>)}
+                    {availableServices.map(s => <option key={s.id} value={s.id}>{s.name} — {formatMoney(s.price, currency, lang)}</option>)}
                   </select>
                   {errors.service && <p className="text-xs text-red-500 mt-1">{errors.service}</p>}
                 </div>
@@ -281,7 +283,7 @@ const DemoBookingPortal: React.FC = () => {
                     <h4 className="text-sm font-semibold text-slate-900">{activeService.name}</h4>
                     <p className="text-xs text-slate-500">{activeService.duration} {t.minutesShort} · {activeEmployee?.name}</p>
                   </div>
-                  <span className="text-lg font-bold text-brand-700">{activeService.price} {currency}</span>
+                  <span className="text-lg font-bold text-brand-700">{formatMoney(activeService.price, currency, lang)}</span>
                 </div>
               )}
 
@@ -302,7 +304,7 @@ const DemoBookingPortal: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-500 mb-1.5">{t.landingPhone} *</label>
-                  <input type="tel" value={clientPhone} onChange={(e) => setClientPhone(e.target.value)} className="input-field" placeholder="+20 100 000 0000" />
+                  <input type="tel" value={clientPhone} onChange={(e) => setClientPhone(e.target.value)} className="input-field" placeholder="+966 5X XXX XXXX" />
                   {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
                 </div>
               </div>
@@ -326,10 +328,10 @@ const DemoBookingPortal: React.FC = () => {
             <form onSubmit={handleCheckout} className="space-y-5">
               <h3 className="font-semibold text-slate-900">{t.bookingConfirmPay}</h3>
               <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-2 text-sm">
-                <div className="flex justify-between"><span className="text-slate-500">{activeService?.name}</span><span className="font-semibold">{activeService?.price} {currency}</span></div>
+                <div className="flex justify-between"><span className="text-slate-500">{activeService?.name}</span><span className="font-semibold">{formatMoney(activeService?.price ?? 0, currency, lang)}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">{t.doctor}</span><span>{activeEmployee?.name}</span></div>
-                <div className="flex justify-between"><span className="text-slate-500">{t.bookingDateAndTime}</span><span className="font-semibold text-brand-700">{selDate} {t.at} {selTime}</span></div>
-                <div className="flex justify-between border-t border-slate-200 pt-2 font-bold"><span>{t.bookingTotal}</span><span className="text-brand-700">{activeService?.price} {currency}</span></div>
+                <div className="flex justify-between"><span className="text-slate-500">{t.bookingDateAndTime}</span><span className="font-semibold text-brand-700">{formatDate(selDate, lang)} {t.at} {formatTime(selTime, lang)}</span></div>
+                <div className="flex justify-between border-t border-slate-200 pt-2 font-bold"><span>{t.bookingTotal}</span><span className="text-brand-700">{formatMoney(activeService?.price ?? 0, currency, lang)}</span></div>
               </div>
 
               <p className="text-sm text-slate-600 bg-slate-50 border border-slate-100 rounded-xl p-3">{t.landingPay}</p>
@@ -355,7 +357,7 @@ const DemoBookingPortal: React.FC = () => {
               <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl max-w-sm mx-auto text-start text-sm space-y-2">
                 <div className="flex justify-between"><span className="text-slate-500">{t.landingReference}</span><span className="font-mono font-bold uppercase">{receiptNumber}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">{t.clinic}</span><span>{activeBranch?.name}</span></div>
-                <div className="flex justify-between"><span className="text-slate-500">{t.bookingDateAndTime}</span><span className="font-semibold text-brand-700">{selDate} {t.at} {selTime}</span></div>
+                <div className="flex justify-between"><span className="text-slate-500">{t.bookingDateAndTime}</span><span className="font-semibold text-brand-700">{formatDate(selDate, lang)} {t.at} {formatTime(selTime, lang)}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">{t.doctor}</span><span>{activeEmployee?.name}</span></div>
                 <div className="flex justify-between border-t border-slate-200 pt-2"><span className="text-slate-500">{t.paymentStatus}</span><span className="font-semibold text-emerald-600">{t.payAtClinic}</span></div>
               </div>

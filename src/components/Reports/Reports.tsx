@@ -1,3 +1,5 @@
+import { formatMoney } from '../../utils/locale';
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useToast } from '../../context/ToastContext';
@@ -14,7 +16,7 @@ export const Reports: React.FC = () => {
 
   const lang = settings?.language || 'en';
   const t = translations[lang];
-  const currency = settings?.currency || 'USD';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
 
   // Filter reservations by date range selection
   const getFilteredData = () => {
@@ -172,7 +174,7 @@ export const Reports: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="card p-5 rounded-2xl border-slate-200 text-center">
           <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">{t.grossSales}</p>
-          <h3 className="text-2xl font-bold text-green-400 mt-1">{totalRevenueVal} {currency}</h3>
+          <h3 className="text-2xl font-bold text-green-400 mt-1">{formatMoney(totalRevenueVal, currency, lang)}</h3>
         </div>
         <div className="card p-5 rounded-2xl border-slate-200 text-center">
           <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">{t.completionRate}</p>
@@ -205,7 +207,7 @@ export const Reports: React.FC = () => {
                 <div key={idx} className="space-y-1.5">
                   <div className="flex justify-between text-xs font-semibold">
                     <span className="text-slate-900">{srv.name} ({srv.count} {t.salesCount})</span>
-                    <span className="text-brand-700 font-bold">{srv.revenue} {currency}</span>
+                    <span className="text-brand-700 font-bold">{formatMoney(srv.revenue, currency, lang)}</span>
                   </div>
                   {/* Progress visual bar */}
                   <div className="w-full bg-slate-100/60 rounded-full h-1.5">
@@ -237,7 +239,7 @@ export const Reports: React.FC = () => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs font-extrabold text-green-400">{emp.revenue} {currency}</p>
+                  <p className="text-xs font-extrabold text-green-400">{formatMoney(emp.revenue, currency, lang)}</p>
                   <p className="text-[9px] text-slate-500">{emp.bookingsCount} {t.salesCount}</p>
                 </div>
               </div>

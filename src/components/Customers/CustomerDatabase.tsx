@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { db } from '../../db';
@@ -27,7 +28,7 @@ export const CustomerDatabase: React.FC = () => {
 
   const lang = settings?.language || 'en';
   const t = translations[lang];
-  const currency = settings?.currency || 'EGP';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
 
   // Get unique tags for filtering
   const allTags = Array.from(

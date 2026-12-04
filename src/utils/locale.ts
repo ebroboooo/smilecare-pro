@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../config/currency';
 import { translations, type Language } from './translations';
 
 type Copy = typeof translations.en;
@@ -11,7 +12,7 @@ export function formatNumber(value: number, lang: Language): string {
 }
 
 export function formatMoney(amount: number, currency: string, lang: Language): string {
-  const code = currency || 'EGP';
+  const code = currency || DEFAULT_CURRENCY;
   const digits = Number.isInteger(amount) ? 0 : 2;
   try {
     return new Intl.NumberFormat(localeTag(lang), {

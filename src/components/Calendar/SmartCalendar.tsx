@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../utils/translations';
@@ -6,7 +7,7 @@ import { CLINIC_ID, type Reservation, type ReservationStatus, type PaymentStatus
 import { EnterpriseNotificationHub } from '../../utils/adapters';
 import { DEMO_MODE } from '../../db';
 import { ClinicClosures } from './ClinicClosures';
-import { statusText } from '../../utils/locale';
+import { statusText, formatMoney } from '../../utils/locale';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -583,7 +584,7 @@ export const SmartCalendar: React.FC = () => {
                     className="w-full input-field text-xs"
                   >
                     {services.map(s => (
-                      <option key={s.id} value={s.id}>{s.name} (${s.price})</option>
+                      <option key={s.id} value={s.id}>{s.name} ({formatMoney(s.price, settings?.currency || DEFAULT_CURRENCY, lang)})</option>
                     ))}
                   </select>
                 </div>

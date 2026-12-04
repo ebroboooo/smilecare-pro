@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useToast } from '../../context/ToastContext';
@@ -42,7 +43,7 @@ export const Settings: React.FC = () => {
     address: settings?.address || '',
     phone: settings?.phone || '',
     email: settings?.email || '',
-    currency: settings?.currency || 'USD',
+    currency: settings?.currency || DEFAULT_CURRENCY,
     language: settings?.language || 'en',
     timezone: settings?.timezone || 'Africa/Cairo',
   });

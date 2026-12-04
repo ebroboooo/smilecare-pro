@@ -1,3 +1,5 @@
+import { formatMoney } from '../../utils/locale';
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { db } from '../../db';
@@ -10,6 +12,7 @@ const STAGES: LeadStatus[] = ['New', 'Contacted', 'Interested', 'Converted', 'Lo
 export const LeadsPipeline: React.FC = () => {
   const { leads, branches, refreshData, dispatchAuditLog, settings } = useApp();
   const t = translations[settings?.language === 'ar' ? 'ar' : 'en'];
+  const lang = settings?.language === 'ar' ? 'ar' : 'en';
 
   const stageLabel = (stage: LeadStatus): string => {
     const map: Record<LeadStatus, string> = {
@@ -42,7 +45,7 @@ export const LeadsPipeline: React.FC = () => {
     notes: ''
   });
 
-  const currency = settings?.currency || 'USD';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
 
   const totalPipelineVal = leads.reduce((sum, l) => sum + l.value, 0);
   const activeLeads = leads.filter(l => l.status !== 'Converted' && l.status !== 'Lost').length;
@@ -95,7 +98,7 @@ export const LeadsPipeline: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="card p-5 rounded-2xl border-slate-200 bg-gradient-to-b from-slate-900/60 to-slate-950/40">
           <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">{t.pipelineValue}</p>
-          <h4 className="text-2xl font-bold text-brand-700 mt-1">{totalPipelineVal.toLocaleString()} {currency}</h4>
+          <h4 className="text-2xl font-bold text-brand-700 mt-1">{formatMoney(totalPipelineVal, currency, lang)}</h4>
         </div>
         <div className="card p-5 rounded-2xl border-slate-200 bg-gradient-to-b from-slate-900/60 to-slate-950/40">
           <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">{t.activeInquiries}</p>
@@ -129,7 +132,7 @@ export const LeadsPipeline: React.FC = () => {
                       <div>
                         <h5 className="text-xs font-bold text-slate-900">{lead.fullName}</h5>
                         <p className="text-[9px] text-brand-600 font-bold mt-0.5">{sourceLabel(lead.source)}</p>
-                        <p className="text-xs font-bold text-slate-800 mt-1">{lead.value} {currency}</p>
+                        <p className="text-xs font-bold text-slate-800 mt-1">{formatMoney(lead.value, currency, lang)}</p>
                       </div>
 
                       {lead.notes && (

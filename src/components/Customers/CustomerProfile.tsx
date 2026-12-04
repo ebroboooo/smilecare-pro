@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
@@ -43,7 +44,7 @@ export const CustomerProfile: React.FC<Props> = ({ customerId }) => {
   const upcomingReservations = customerReservations.filter(r => r.status === 'Pending' || r.status === 'Confirmed');
   const pastReservations = customerReservations.filter(r => r.status === 'Completed' || r.status === 'Cancelled' || r.status === 'NoShow');
 
-  const currency = settings?.currency || 'EGP';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
 
   // Handle adding notes
   const handleAddNote = async (e: React.FormEvent) => {

@@ -458,7 +458,7 @@ export const translations = {
     bookingAvailableSlots: "Available time slots",
     bookingNoSlotsTryOther: "No available slots for this doctor on the selected date. Try a different date or doctor.",
     continueToPayment: "Continue to payment",
-    bookingConfirmPay: "Confirm & pay",
+    bookingConfirmPay: "Confirm booking",
     bookingTotal: "Total",
     confirmAppointment: "Confirm appointment",
     bookAnother: "Book another appointment",
@@ -523,7 +523,7 @@ export const translations = {
     fallbackService: "Service",
     fallbackDoctor: "Doctor",
     languageLabel: "Language",
-    phonePlaceholderExample: "+20 100 000 0000",
+    phonePlaceholderExample: "+966 5X XXX XXXX",
     emailPlaceholderExample: "name@example.com",
   },
   ar: {
@@ -1050,7 +1050,7 @@ export const translations = {
     fallbackService: "خدمة",
     fallbackDoctor: "طبيب",
     languageLabel: "اللغة",
-    phonePlaceholderExample: "+20 100 000 0000",
+    phonePlaceholderExample: "+966 5X XXX XXXX",
     emailPlaceholderExample: "name@example.com",
   },
 };

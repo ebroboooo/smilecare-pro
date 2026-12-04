@@ -1,3 +1,5 @@
+import { formatMoney } from '../../utils/locale';
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { db } from '../../db';
@@ -22,7 +24,7 @@ export const ServicesManagement: React.FC = () => {
     selectedBranches: [] as string[]
   });
 
-  const currency = settings?.currency || 'EGP';
+  const currency = settings?.currency || DEFAULT_CURRENCY;
 
   const handleOpenCreate = () => {
     setFormData({
@@ -133,7 +135,7 @@ export const ServicesManagement: React.FC = () => {
 
               <div className="flex items-center gap-4 text-xs font-semibold text-slate-700 pt-1">
                 <span className="flex items-center gap-1"><Clock className="h-4 w-4 text-brand-600" /> {srv.duration} {t.minutesShort}</span>
-                <span className="flex items-center gap-1"><DollarSign className="h-4 w-4 text-green-500" /> {srv.price} {currency}</span>
+                <span className="flex items-center gap-1"><DollarSign className="h-4 w-4 text-green-500" /> {formatMoney(srv.price, currency, lang)}</span>
               </div>
             </div>
 

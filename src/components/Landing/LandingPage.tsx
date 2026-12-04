@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, ChevronDown, Mail, MapPin, Menu, Phone, Smile, X } from 'lucide-react';
@@ -220,7 +221,7 @@ export const LandingPage: React.FC = () => {
                 <div key={service.id} className="card p-6">
                   <h3 className="font-semibold text-slate-900">{service.name}</h3>
                   <p className="text-sm text-slate-600 mt-2">{service.description}</p>
-                  <p className="text-sm font-semibold text-brand-700 mt-4">{formatMoney(service.price, clinic?.currency || 'EGP', lang)} · {service.duration} {copy.minutesShort}</p>
+                  <p className="text-sm font-semibold text-brand-700 mt-4">{formatMoney(service.price, clinic?.currency || DEFAULT_CURRENCY, lang)} · {service.duration} {copy.minutesShort}</p>
                 </div>
               ))}
             </div>

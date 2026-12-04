@@ -2,6 +2,7 @@ import type {
   Branch, Customer, Service, Employee, EmployeeSchedule, Reservation, 
   Lead, Notification, WaitlistRecord, SystemSettings, AuditLog 
 } from '../types';
+import { DEFAULT_CURRENCY, demoPrice } from '../config/currency';
 import { CLINIC_ID, DEFAULT_PUBLIC_BOOKING_SLUG } from '../types';
 import type { 
   ICustomerRepository,
@@ -34,15 +35,15 @@ const DEFAULT_ORG_ID = CLINIC_ID;
 // Standard preset data generator
 export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
   const branches: Branch[] = [
-    { id: "br-main", orgId, name: "SmileCare Zamalek", address: "12 Nile Corniche, Zamalek, Cairo", phone: "+20 100 880 9900", email: "zamalek@smilecare.com", timezone: "Africa/Cairo", isActive: true },
-    { id: "br-sub", orgId, name: "SmileCare New Cairo", address: "90 Street, Fifth Settlement, New Cairo", phone: "+20 100 880 9901", email: "newcairo@smilecare.com", timezone: "Africa/Cairo", isActive: true }
+    { id: "br-main", orgId, name: "عيادة سمايل كير - العليا", address: "طريق الملك فهد، حي العليا، الرياض", phone: "+966 11 555 0100", email: "olaya@smilecare.example", timezone: "Asia/Riyadh", isActive: true },
+    { id: "br-sub", orgId, name: "عيادة سمايل كير - الملقا", address: "طريق أنس بن مالك، حي الملقا، الرياض", phone: "+966 11 555 0101", email: "malqa@smilecare.example", timezone: "Asia/Riyadh", isActive: true }
   ];
 
   const customers: Customer[] = [
-    { id: "cust-1", orgId, fullName: "Sarah Jenkins", phone: "+1 (555) 019-2834", email: "sarah.j@example.com", notes: "Regular checkups every 6 months. Mild dental anxiety.", tags: ["VIP", "Regular"], status: "Active", totalSpending: 1450, createdAt: new Date(Date.now() - 30 * 86400000).toISOString() },
-    { id: "cust-2", orgId, fullName: "Michael Thorne", phone: "+1 (555) 018-4729", email: "mthorne@example.com", notes: "Allergic to latex. Requires nitrous oxide for procedures.", tags: ["Sensitive"], status: "Active", totalSpending: 680, createdAt: new Date(Date.now() - 15 * 86400000).toISOString() },
-    { id: "cust-3", orgId, fullName: "Farah Al-Amiri", phone: "+966 50 123 4567", email: "farah.amiri@example.sa", notes: "Orthodontic treatment in progress. Prefers female doctors.", tags: ["Orthodontics"], status: "Active", totalSpending: 3200, createdAt: new Date(Date.now() - 60 * 86400000).toISOString() },
-    { id: "cust-4", orgId, fullName: "David Kim", phone: "+1 (555) 021-9988", email: "dkim@example.com", notes: "New patient — first visit scheduled.", tags: ["New Patient"], status: "Active", totalSpending: 0, createdAt: new Date().toISOString() }
+    { id: "cust-1", orgId, fullName: "نورة العتيبي", phone: "+966 50 555 0111", email: "noura@example.com", notes: "فحص دوري كل 6 أشهر. تفضل مواعيد الصباح.", tags: ["VIP", "Regular"], status: "Active", totalSpending: 1450, createdAt: new Date(Date.now() - 30 * 86400000).toISOString() },
+    { id: "cust-2", orgId, fullName: "خالد الدوسري", phone: "+966 55 555 0122", email: "khalid@example.com", notes: "حساسية من اللاتكس.", tags: ["Sensitive"], status: "Active", totalSpending: 680, createdAt: new Date(Date.now() - 15 * 86400000).toISOString() },
+    { id: "cust-3", orgId, fullName: "فرح الأميري", phone: "+966 50 555 0133", email: "farah@example.com", notes: "علاج تقويم أسنان جارٍ. تفضل طبيبة.", tags: ["Orthodontics"], status: "Active", totalSpending: 3200, createdAt: new Date(Date.now() - 60 * 86400000).toISOString() },
+    { id: "cust-4", orgId, fullName: "فهد القحطاني", phone: "+966 56 555 0144", email: "fahad@example.com", notes: "مريض جديد، الزيارة الأولى قادمة.", tags: ["New Patient"], status: "Active", totalSpending: 0, createdAt: new Date().toISOString() }
   ];
 
   let services: Service[] = [];
@@ -52,23 +53,25 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
     return [0, 1, 2, 3, 4, 5, 6].map(day => ({
       dayOfWeek: day,
       start: "09:00",
-      end: "17:00",
-      isWorking: day !== 0 && day !== 6,
-      breaks: [{ start: "12:00", end: "13:00" }]
+      end: "21:00",
+      isWorking: day !== 5 && day !== 6,
+      breaks: [{ start: "13:00", end: "16:00" }]
     }));
   };
 
   services = [
-    { id: "srv-1", orgId, branchIds: ["br-main", "br-sub"], name: "Dental Cleaning & Exam", description: "Professional teeth cleaning, polishing, and comprehensive oral examination.", duration: 45, price: 500, category: "Preventive", status: "Active" },
-    { id: "srv-2", orgId, branchIds: ["br-main"], name: "Root Canal Treatment", description: "Endodontic treatment to save an infected or damaged tooth.", duration: 90, price: 3500, category: "Restorative", status: "Active" },
-    { id: "srv-3", orgId, branchIds: ["br-main", "br-sub"], name: "Teeth Whitening", description: "Professional in-office whitening for a brighter smile.", duration: 60, price: 2200, category: "Cosmetic", status: "Active" },
-    { id: "srv-4", orgId, branchIds: ["br-main"], name: "Dental Implant Consultation", description: "Comprehensive evaluation and treatment plan for dental implants.", duration: 30, price: 400, category: "Surgical", status: "Active" },
-    { id: "srv-5", orgId, branchIds: ["br-main", "br-sub"], name: "Orthodontic Consultation", description: "Assessment for braces, aligners, and bite correction options.", duration: 45, price: 600, category: "Orthodontics", status: "Active" }
+    { id: "srv-1", orgId, branchIds: ["br-main", "br-sub"], name: "تنظيف وفحص الأسنان | Cleaning & Exam", description: "تنظيف وتلميع احترافي مع فحص شامل للفم والأسنان.", duration: 45, price: demoPrice('cleaning'), category: "Preventive", status: "Active" },
+    { id: "srv-2", orgId, branchIds: ["br-main", "br-sub"], name: "حشو الأسنان | Filling", description: "حشوات تجميلية بلون الأسنان لعلاج التسوس.", duration: 45, price: demoPrice('filling'), category: "Restorative", status: "Active" },
+    { id: "srv-3", orgId, branchIds: ["br-main"], name: "علاج العصب | Root Canal", description: "علاج قناة الجذر لإنقاذ السن المصاب أو التالف.", duration: 90, price: demoPrice('rootCanal'), category: "Restorative", status: "Active" },
+    { id: "srv-4", orgId, branchIds: ["br-main", "br-sub"], name: "تبييض الأسنان | Whitening", description: "تبييض احترافي داخل العيادة لابتسامة أكثر إشراقاً.", duration: 60, price: demoPrice('whitening'), category: "Cosmetic", status: "Active" },
+    { id: "srv-5", orgId, branchIds: ["br-main", "br-sub"], name: "خلع الأسنان | Extraction", description: "خلع بسيط تحت التخدير الموضعي.", duration: 30, price: demoPrice('extraction'), category: "Surgical", status: "Active" },
+    { id: "srv-6", orgId, branchIds: ["br-main"], name: "استشارة زراعة الأسنان | Implant Consultation", description: "تقييم شامل وخطة علاج لزراعة الأسنان.", duration: 30, price: demoPrice('implant'), category: "Surgical", status: "Active" },
+    { id: "srv-7", orgId, branchIds: ["br-main", "br-sub"], name: "استشارة تقويم الأسنان | Orthodontic Consultation", description: "تقييم خيارات التقويم المعدني والشفاف وتصحيح الإطباق.", duration: 45, price: demoPrice('ortho'), category: "Orthodontics", status: "Active" }
   ];
   employees = [
-    { id: "emp-1", orgId, branchIds: ["br-main", "br-sub"], name: "Dr. Sara Nabil", role: "General Dentist", email: "sara@smilecare.com", phone: "+20 100 301 4401", status: "Active", schedule: defaultWeeklySchedule() },
-    { id: "emp-2", orgId, branchIds: ["br-main"], name: "Dr. Khalid Mansoor", role: "Orthodontist", email: "khalid@smilecare.com", phone: "+20 100 301 4402", status: "Active", schedule: defaultWeeklySchedule() },
-    { id: "emp-3", orgId, branchIds: ["br-main", "br-sub"], name: "Dr. Nour Hassan", role: "Pediatric Dentist", email: "nour@smilecare.com", phone: "+20 100 301 4403", status: "Active", schedule: defaultWeeklySchedule() }
+    { id: "emp-1", orgId, branchIds: ["br-main", "br-sub"], name: "د. سارة النبيل", role: "طبيبة أسنان عامة", email: "sara@smilecare.example", phone: "+966 50 555 0201", status: "Active", schedule: defaultWeeklySchedule() },
+    { id: "emp-2", orgId, branchIds: ["br-main"], name: "د. خالد المنصور", role: "أخصائي تقويم الأسنان", email: "khalid@smilecare.example", phone: "+966 50 555 0202", status: "Active", schedule: defaultWeeklySchedule() },
+    { id: "emp-3", orgId, branchIds: ["br-main", "br-sub"], name: "د. نور الحسن", role: "طبيبة أسنان أطفال", email: "nour@smilecare.example", phone: "+966 50 555 0203", status: "Active", schedule: defaultWeeklySchedule() }
   ];
 
   const todayStr = new Date().toISOString().split('T')[0];
@@ -76,37 +79,37 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
   const reservations: Reservation[] = [
     { 
       id: "res-1", orgId, branchId: "br-main", customerId: "cust-1", serviceId: "srv-1", employeeId: "emp-1", 
-      date: todayStr, time: "10:00", duration: services[0].duration, notes: "Six-month checkup. Mild dental anxiety — allow extra time.", status: "Confirmed", 
+      date: todayStr, time: "10:00", duration: services[0].duration, notes: "فحص دوري كل ستة أشهر.", status: "Confirmed", 
       paymentStatus: "Paid", paymentDetails: { method: "Card", amount: services[0].price, paidAt: new Date().toISOString() }, 
       createdAt: new Date().toISOString() 
     },
     { 
-      id: "res-2", orgId, branchId: "br-main", customerId: "cust-2", serviceId: "srv-2", employeeId: "emp-2", 
-      date: todayStr, time: "14:00", duration: services[1].duration, notes: "Latex allergy — use nitrous oxide for comfort.", status: "Pending", 
-      paymentStatus: "Unpaid", paymentDetails: { method: "Cash", amount: services[1].price }, 
+      id: "res-2", orgId, branchId: "br-main", customerId: "cust-2", serviceId: "srv-3", employeeId: "emp-2", 
+      date: todayStr, time: "14:00", duration: services[2].duration, notes: "حساسية من اللاتكس.", status: "Pending", 
+      paymentStatus: "Unpaid", paymentDetails: { method: "Cash", amount: services[2].price }, 
       createdAt: new Date().toISOString() 
     },
     { 
       id: "res-3", orgId, branchId: "br-sub", customerId: "cust-3", serviceId: "srv-1", employeeId: "emp-1", 
-      date: todayStr, time: "11:30", duration: services[0].duration, notes: "Orthodontic follow-up after cleaning.", status: "Confirmed", 
+      date: todayStr, time: "11:30", duration: services[0].duration, notes: "متابعة تقويم بعد التنظيف.", status: "Confirmed", 
       paymentStatus: "Unpaid", paymentDetails: { method: "Cash", amount: services[0].price }, 
       createdAt: new Date().toISOString() 
     }
   ];
 
   const leads: Lead[] = [
-    { id: "lead-1", orgId, branchId: "br-main", fullName: "Robert Smith", phone: "+1 (555) 999-8888", email: "rsmith@web.com", source: "Website Contact Form", status: "New", value: 350, notes: "Interested in teeth whitening and regular cleanings.", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
-    { id: "lead-2", orgId, branchId: "br-main", fullName: "Yasmin Farooq", phone: "+966 55 987 6543", email: "yasmin@agency.sa", source: "Google Search", status: "Contacted", value: 850, notes: "Inquired about root canal treatment pricing.", createdAt: new Date(Date.now() - 3 * 86400000).toISOString(), updatedAt: new Date().toISOString() },
-    { id: "lead-3", orgId, branchId: "br-sub", fullName: "George Miller", phone: "+1 (555) 777-6666", email: "gmiller@corp.com", source: "Referral", status: "Interested", value: 100, notes: "Referred by Sarah Jenkins. Needs orthodontic consultation.", createdAt: new Date(Date.now() - 5 * 86400000).toISOString(), updatedAt: new Date().toISOString() }
+    { id: "lead-1", orgId, branchId: "br-main", fullName: "ريم الشمري", phone: "+966 50 555 0301", email: "reem@example.com", source: "Website Contact Form", status: "New", value: 900, notes: "مهتمة بتبييض الأسنان.", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+    { id: "lead-2", orgId, branchId: "br-main", fullName: "ياسمين الفاروق", phone: "+966 55 555 0302", email: "yasmin@example.com", source: "Google Search", status: "Contacted", value: 1300, notes: "استفسرت عن سعر علاج العصب.", createdAt: new Date(Date.now() - 3 * 86400000).toISOString(), updatedAt: new Date().toISOString() },
+    { id: "lead-3", orgId, branchId: "br-sub", fullName: "عبدالله الحربي", phone: "+966 56 555 0303", email: "abdullah@example.com", source: "Referral", status: "Interested", value: 200, notes: "بحاجة إلى استشارة تقويم.", createdAt: new Date(Date.now() - 5 * 86400000).toISOString(), updatedAt: new Date().toISOString() }
   ];
 
   const waitlist: WaitlistRecord[] = [
-    { id: "wait-1", orgId, branchId: "br-main", customerId: "cust-4", serviceId: "srv-1", employeeId: "emp-1", date: todayStr, timeSlotPreference: "Morning", notes: "Urgent cleaning needed before travel", status: "Waiting", createdAt: new Date().toISOString() }
+    { id: "wait-1", orgId, branchId: "br-main", customerId: "cust-4", serviceId: "srv-1", employeeId: "emp-1", date: todayStr, timeSlotPreference: "Morning", notes: "يحتاج تنظيفاً قبل السفر", status: "Waiting", createdAt: new Date().toISOString() }
   ];
 
   const notifications: Notification[] = [
-    { id: "not-1", orgId, branchId: "br-main", title: "New Patient Inquiry", message: "Robert Smith submitted an inquiry about teeth whitening.", read: false, type: "LeadCreated", createdAt: new Date().toISOString() },
-    { id: "not-2", orgId, branchId: "br-sub", title: "Appointment Confirmed", message: "Sarah Jenkins confirmed her dental cleaning appointment.", read: true, type: "BookingCreated", createdAt: new Date(Date.now() - 4 * 3600000).toISOString() }
+    { id: "not-1", orgId, branchId: "br-main", title: "استفسار مريض جديد", message: "أرسلت ريم الشمري استفساراً عن تبييض الأسنان.", read: false, type: "LeadCreated", createdAt: new Date().toISOString() },
+    { id: "not-2", orgId, branchId: "br-sub", title: "تأكيد موعد", message: "أكدت نورة العتيبي موعد تنظيف الأسنان.", read: true, type: "BookingCreated", createdAt: new Date(Date.now() - 4 * 3600000).toISOString() }
   ];
 
   const auditLogs: AuditLog[] = [
@@ -115,15 +118,15 @@ export const getPresetSeeds = (orgId: string = DEFAULT_ORG_ID) => {
 
   const settings: SystemSettings = {
     orgId,
-    businessName: 'SmileCare Dental Clinic',
+    businessName: 'سمايل كير لطب الأسنان',
     publicSlug: DEFAULT_PUBLIC_BOOKING_SLUG,
-    address: '12 Nile Corniche, Zamalek, Cairo',
-    phone: '+20 100 880 9900',
-    email: 'hello@smilecare.com',
-    currency: 'EGP',
-    language: 'en',
-    isRtl: false,
-    timezone: 'Africa/Cairo',
+    address: 'طريق الملك فهد، حي العليا، الرياض',
+    phone: '+966 11 555 0100',
+    email: 'hello@smilecare.example',
+    currency: DEFAULT_CURRENCY,
+    language: 'ar',
+    isRtl: true,
+    timezone: 'Asia/Riyadh',
     activePreset: 'Dental',
     seedVersion: DEMO_SEED_VERSION,
     bookingRules: {
@@ -165,10 +168,10 @@ export const getEmptySeeds = (orgId: string = DEFAULT_ORG_ID) => {
     address: "",
     phone: "",
     email: "",
-    currency: "USD",
-    language: "en",
-    isRtl: false,
-    timezone: 'Africa/Cairo',
+    currency: DEFAULT_CURRENCY,
+    language: "ar",
+    isRtl: true,
+    timezone: 'Asia/Riyadh',
     bookingRules: {
       minNoticeMinutes: 60,
       maxDaysAhead: 90,
@@ -205,7 +208,7 @@ export const getEmptySeeds = (orgId: string = DEFAULT_ORG_ID) => {
 };
 
 // Mock Engine State Provider
-const DEMO_SEED_VERSION = 2;
+const DEMO_SEED_VERSION = 3;
 const DB_STORAGE_KEY = "smilecare_db_store_v2";
 const LEGACY_DB_STORAGE_KEY = "smilecare_db_store";
 const VERY_LEGACY_DB_STORAGE_KEY = "reserveflow_db_store";
@@ -219,7 +222,7 @@ class LocalMockDatabase {
   }
 
   private migrateLegacyStorage() {
-    // Old US demo catalogs must not be reused — always prefer a fresh Egypt seed.
+    // Old US demo catalogs must not be reused — always prefer a fresh seed.
     localStorage.removeItem(LEGACY_DB_STORAGE_KEY);
     localStorage.removeItem(VERY_LEGACY_DB_STORAGE_KEY);
   }
@@ -245,7 +248,7 @@ class LocalMockDatabase {
   private isUsableDemoCatalog(data: any): boolean {
     return Boolean(
       data?.settings?.seedVersion === DEMO_SEED_VERSION &&
-      data?.settings?.currency === 'EGP' &&
+      data?.settings?.currency &&
       data?.settings?.businessName &&
       Array.isArray(data.services) &&
       data.services.length > 0 &&
@@ -264,11 +267,11 @@ class LocalMockDatabase {
       dirty = true;
     }
     if (!this.data.settings.businessName) {
-      this.data.settings.businessName = 'SmileCare Dental Clinic';
+      this.data.settings.businessName = 'سمايل كير لطب الأسنان';
       dirty = true;
     }
     if (!this.data.settings.currency) {
-      this.data.settings.currency = 'EGP';
+      this.data.settings.currency = DEFAULT_CURRENCY;
       dirty = true;
     }
     if (dirty) this.save();

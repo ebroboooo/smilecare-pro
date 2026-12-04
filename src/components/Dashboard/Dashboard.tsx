@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from '../../config/currency';
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
@@ -63,7 +64,7 @@ export const Dashboard: React.FC = () => {
 
   const kpis = [
     { label: t.todaysReservations, value: todayBookings, icon: CalIcon, color: 'bg-brand-50 text-brand-600' },
-    { label: t.revenue, value: formatMoney(totalRevenue, settings?.currency || 'EGP', lang), icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
+    { label: t.revenue, value: formatMoney(totalRevenue, settings?.currency || DEFAULT_CURRENCY, lang), icon: DollarSign, color: 'bg-emerald-50 text-emerald-600' },
     { label: t.retentionRate, value: `${customerRetentionRate}%`, icon: Users, color: 'bg-blue-50 text-blue-600' },
     { label: t.cancellationRate, value: `${cancellationRate}%`, icon: TrendingUp, color: 'bg-amber-50 text-amber-600' },
   ];
