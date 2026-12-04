@@ -206,7 +206,7 @@ export const LandingPage: React.FC = () => {
             )}
             <a href="#services" className="btn-secondary text-base py-3 px-8">{copy.landingExplore}</a>
           </div>
-          {clinic?.phone && <p className="text-sm text-slate-600">{clinic.phone}</p>}
+          {clinic?.phone && <p className="text-sm text-slate-600"><bdi dir="ltr">{clinic.phone}</bdi></p>}
         </div>
       </section>
 
@@ -272,11 +272,11 @@ export const LandingPage: React.FC = () => {
                 <div>
                   <p className="text-sm font-semibold text-slate-900">{branch.name}</p>
                   <p className="text-sm text-slate-600">{branch.address || clinic.address}</p>
-                  {branch.phone && <p className="text-sm text-slate-600">{branch.phone}</p>}
+                  {branch.phone && <p className="text-sm text-slate-600"><bdi dir="ltr">{branch.phone}</bdi></p>}
                 </div>
               </div>
             ))}
-            {clinic?.phone && <p className="flex items-center gap-2 text-sm text-slate-700"><Phone className="h-4 w-4 text-brand-600" /> {clinic.phone}</p>}
+            {clinic?.phone && <p className="flex items-center gap-2 text-sm text-slate-700"><Phone className="h-4 w-4 text-brand-600" /> <bdi dir="ltr">{clinic.phone}</bdi></p>}
             {clinic?.email && <p className="flex items-center gap-2 text-sm text-slate-700"><Mail className="h-4 w-4 text-brand-600" /> {clinic.email}</p>}
             <Link to="/privacy" className="text-sm text-brand-700 underline">{copy.privacy}</Link>
             <p className="text-sm text-slate-600">{copy.landingPay}</p>
