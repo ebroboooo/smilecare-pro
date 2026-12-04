@@ -1,5 +1,8 @@
 # SmileCare Pro
 
+Live demo (demo mode, data stays in your browser): https://smilecarecloud.vercel.app
+Custom setup for your clinic: https://www.fiverr.com/ebram_sherif/build-an-online-booking-system-for-your-clinic-or-dental-practice
+
 Clinic software for one dental practice. Staff sign in with a real account. Patients, appointments, payments, and the tooth chart are stored in SQLite on the clinic server.
 
 This repository is proprietary. It is not licensed for reuse.
